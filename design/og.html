@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family:'Arima'; src:url('../assets/fonts/arima-vietnamese.woff2') format('woff2'); font-weight:100 900; font-display:block;
+    unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+  @font-face { font-family:'Arima'; src:url('../assets/fonts/arima-latin.woff2') format('woff2'); font-weight:100 900; font-display:block;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:'Mynerve'; src:url('../assets/fonts/mynerve-vietnamese.woff2') format('woff2'); font-weight:400; font-display:block;
+    unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+  @font-face { font-family:'Mynerve'; src:url('../assets/fonts/mynerve-latin.woff2') format('woff2'); font-weight:400; font-display:block;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { width:1200px; height:630px; }
+  body {
+    background:#C1291B; color:#FFF9E8;
+    font-family:'Arima',sans-serif;
+    display:flex; align-items:center; justify-content:center; gap:64px;
+    padding:56px 72px;
+    position:relative; overflow:hidden;
+  }
+  body::after {
+    content:''; position:absolute; inset:0;
+    background:url('../assets/img/paper.jpg') center / 260px repeat;
+    opacity:.10; mix-blend-mode:overlay;
+  }
+  .shot { position:relative; z-index:1; padding:9px; background:#FFF9E8; box-shadow:0 22px 50px rgba(50,6,2,.42); }
+  .shot img { display:block; width:250px; height:auto; }
+  .txt { position:relative; z-index:1; display:flex; flex-direction:column; gap:22px; }
+  .kicker { font-size:19px; letter-spacing:.34em; text-transform:uppercase; opacity:.85; }
+  .names { font-family:'Mynerve',cursive; font-size:86px; line-height:.98; }
+  .rule { width:120px; height:1px; background:rgba(255,249,232,.5); }
+  .dates { font-size:24px; letter-spacing:.02em; line-height:1.45; }
+  .dates b { font-weight:500; letter-spacing:.14em; }
+  .double { position:absolute; right:56px; bottom:34px; font-size:64px; opacity:.28; z-index:1;
+    font-family:'Arima','Noto Sans SC','Songti SC',serif; }
+</style>
+</head>
+<body>
+  <figure class="shot"><img src="../assets/img/cover.jpg" alt=""></figure>
+  <div class="txt">
+    <p class="kicker">Wedding invitation</p>
+    <p class="names">Sỹ Đức &amp;<br>Ánh Dương</p>
+    <span class="rule"></span>
+    <p class="dates">
+      <b>01.01.2027</b> · Thung Lũng Hoa Hồ Tây<br>
+      <b>05.01.2027</b> · MIPEC
+    </p>
+  </div>
+  <p class="double">囍</p>
+</body>
+</html>

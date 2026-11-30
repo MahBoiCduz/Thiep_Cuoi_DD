@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>audit</title>
+<style>html,body{margin:0;background:#222}iframe{display:block;border:0;width:100%;height:100%}</style>
+</head>
+<body>
+<script>
+/* Trang phụ: nhận kích thước qua query (?w=&h=), nhúng index.html trong iframe
+   đúng kích thước đó, rồi đo tràn bố cục của từng màn. */
+var q = new URLSearchParams(location.search);
+var W = parseInt(q.get('w') || '390', 10);
+var H = parseInt(q.get('h') || '844', 10);
+var frame = document.createElement('iframe');
+frame.style.width = W + 'px';
+frame.style.height = H + 'px';
+frame.src = '../index.html?man=1';
+document.body.appendChild(frame);
+
+frame.addEventListener('load', function () {
+  setTimeout(run, 1500);
+});
+
+function run() {
+  var d = frame.contentDocument;
+  var win = frame.contentWindow;
+  var ribbon = d.getElementById('ribbon');
+  var out = [];
+
+  [].forEach.call(d.querySelectorAll('.screen'), function (s) {
+    var sr = s.getBoundingClientRect();
+    var l = sr.left, r = sr.right;
+    var over = [];
+    [].forEach.call(s.querySelectorAll('*'), function (el) {
+      var b = el.getBoundingClientRect();
+      if (!b.width || !b.height) return;
+      if (b.right > r + 2 || b.left < l - 2) {
+        over.push((el.className || el.tagName) + '@' + Math.round(b.left) + '..' + Math.round(b.right));
+      }
+    });
+    var vOver = s.scrollHeight - s.clientHeight;
+    out.push(s.id + ' vOver=' + vOver + (over.length ? ' H_OVER:' + over.slice(0, 4).join(', ') : ''));
+  });
+
+  var bar = d.getElementById('progressBar');
+  document.title = 'AUDIT ' + W + 'x' + H + ' :: ' + out.join(' || ');
+}
+</script>
+</body>
+</html>
