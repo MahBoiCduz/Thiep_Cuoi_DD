@@ -3,15 +3,10 @@
    (Không có thông tin bí mật nào ở đây; tất cả đều là link công khai.)
    ========================================================================== */
 window.WEDDING_CONFIG = {
-  /* (1) Link Google Maps cho 2 địa điểm.
-         Đang dùng link tìm theo tên địa điểm (bấm là mở Google Maps, trên điện
-         thoại sẽ tự mở app). Khi có link chính xác của địa điểm, chỉ cần dán
-         link đó vào trong dấu nháy đơn bên dưới. */
+  /* (1) Link Google Maps cho 2 địa điểm (link chia sẻ chính xác từ gia đình). */
   maps: {
-    vuQuy: 'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('Thung Lũng Hoa Hồ Tây, Ngõ 612 Đặng Thai Mai, Tây Hồ, Hà Nội'),
-    thanhHon: 'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('Trung tâm tiệc cưới và hội nghị MIPEC, Tây Sơn, Đống Đa, Hà Nội')
+    vuQuy: 'https://share.google/GhRYWkHggpvcw91pr',
+    thanhHon: 'https://share.google/6PCKbErNGKWrp0Rdi'
   },
 
   /* (4) Link Google Apps Script để ghi xác nhận tham dự vào Google Sheet.

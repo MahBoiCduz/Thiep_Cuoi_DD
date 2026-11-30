@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi" class="no-js">
 <head>
 <meta charset="utf-8">
@@ -6,10 +6,10 @@
 <title>Đám cưới Sỹ Đức &amp; Ánh Dương</title>
 <meta name="description" content="Trân trọng mời bạn đến chung vui cùng Sỹ Đức &amp; Ánh Dương — 11:30 ngày 01/01/2027 tại Thung Lũng Hoa Hồ Tây, 18:00 ngày 05/01/2027 tại MIPEC, Hà Nội.">
 <meta name="theme-color" content="#D52B1C">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,nofollow">
 <script>document.documentElement.className += ' js booting';</script>
 
-<!-- Link preview (Zalo / Messenger / Facebook) — đã trỏ về tên miền Vercel thật. -->
+<!-- Link preview (Zalo / Messenger / Facebook) — giữ OG để chia sẻ có ảnh, nhưng chặn index. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sỹ Đức &amp; Ánh Dương">
 <meta property="og:locale" content="vi_VN">
@@ -47,199 +47,231 @@
 
 <main id="ribbon" class="ribbon" aria-label="Thiệp mời cưới Sỹ Đức và Ánh Dương">
 
-  <!-- ================= 1. Lời mời ================= -->
-  <section class="page page--cream" id="loi-moi" data-tone="cream" style="--pw:905" aria-label="Lời mời">
-    <p class="abs box t c reveal" style="--x:176;--y:164;--w:600;--fs:21;--lh:24;--ls:.06em">
-      THÂN MỜI BẠN ĐẾN<br>ĐÁM CƯỚI CỦA CHÚNG MÌNH!
-    </p>
+  <!-- ============================================================
+       S1 — Lời mời + Ảnh bìa (2 nửa 960 = frame 1920)
+       ============================================================ -->
+  <section class="frame frame--s1" data-frame="1" data-tone="cream" aria-label="Lời mời và ảnh bìa">
 
-    <div class="abs box reveal" style="--x:400;--y:295;--w:190;--h:410;--d:1" aria-hidden="true">
-      <img class="hearts-img" src="assets/img/w-hearts.png" alt="" width="380" height="820" decoding="async">
-    </div>
+    <!-- 1a. Nửa trái: lời mời -->
+    <div class="page page--cream" id="loi-moi" data-tone="cream" style="--pw:960">
+      <span class="s1-red" aria-hidden="true"></span>
+      <span class="s1-lace" aria-hidden="true"></span>
 
-    <p class="abs box t c reveal" style="--x:196;--y:741;--w:560;--fs:19;--lh:25;--ls:.05em;--d:2">
-      HÀNH TRÌNH YÊU THƯƠNG CỦA<br>CHÚNG MÌNH BẮT ĐẦU TỪ 1.9.2020
-    </p>
+      <div class="page__stage">
+        <p class="abs box t c reveal" style="--x:344;--y:169;--w:266;--fs:20;--lh:28">
+          THÂN MỜI BẠN ĐẾN<br>ĐÁM CƯỚI CỦA CHÚNG MÌNH!
+        </p>
 
-    <p class="abs box t c reveal" style="--x:196;--y:830;--w:560;--fs:19;--lh:25;--ls:.05em;--d:3">
-      SAU 6 NĂM BÊN NHAU, CHÚNG<br>MÌNH QUYẾT ĐỊNH SẼ VỀ CHUNG<br>MỘT NHÀ!
-    </p>
+        <div class="abs box reveal" style="--x:400;--y:295;--w:190;--h:410;--d:1" aria-hidden="true">
+          <img class="hearts-img" src="assets/img/w-hearts.png" alt="" width="380" height="820" decoding="async">
+        </div>
 
-    <p class="hint" id="swipeHint">
-      <span>Vuốt sang phải</span>
-      <svg class="hint__arrow" viewBox="0 0 46 16" fill="none" aria-hidden="true">
-        <path d="M1 8h42M35 2l7 6-7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </p>
-  </section>
+        <p class="abs box t c reveal" style="--x:319;--y:742;--w:318.51;--fs:20;--lh:28;--d:2">
+          HÀNH TRÌNH YÊU THƯƠNG CỦA<br>CHÚNG MÌNH BẮT ĐẦU TỪ 1.9.2020<br><br>SAU 6 NĂM BÊN NHAU, CHÚNG<br>MÌNH QUYẾT ĐỊNH SẼ VỀ CHUNG<br>MỘT NHÀ!
+        </p>
+      </div>
 
-  <!-- ================= 2. Ảnh bìa ================= -->
-  <section class="page page--red" id="anh-bia" data-tone="red" data-focus="0.338" style="--pw:1036" aria-label="Ảnh bìa">
-    <div class="lace-band" aria-hidden="true"></div>
-
-    <div class="abs box cover-photo reveal" style="--x:387;--y:374;--w:295;--h:295">
-      <img class="photo" src="assets/img/w-cover.jpg" alt="Sỹ Đức và Ánh Dương dưới khăn voan trắng"
-           width="590" height="590" fetchpriority="high" decoding="async">
-    </div>
-
-    <div class="abs names z2 reveal" style="--x:557;--y:582;--w:303;--fs:59.55" aria-label="Sỹ Đức và Ánh Dương">
-      <span class="names__line">Sỹ Đức <span class="names__amp">&amp;</span></span><br>
-      <span class="names__line">Ánh Dương</span>
-    </div>
-  </section>
-
-  <!-- ================= 3. Thông tin hôn lễ ================= -->
-  <section class="page page--red" id="thong-tin" data-tone="red" data-focus="0.131" style="--pw:1036" aria-label="Thông tin hôn lễ">
-    <div class="lace-band lace-band--right" aria-hidden="true"></div>
-    <p class="abs box t c reveal" style="--x:236;--y:169;--w:500;--fs:20;--lh:28">
-      HÔN LỄ CỦA CHÚNG MÌNH<br>ĐƯỢC TỔ CHỨC TRONG 2 NGÀY
-    </p>
-    <div class="abs box doubles reveal" style="--x:460;--y:244;--w:51;--h:51;--d:1" aria-hidden="true"><img src="assets/img/doubles.png" alt="" width="285" height="291" loading="lazy" decoding="async"></div>
-
-    <!-- Cột trái: Lễ Vu Quy -->
-    <p class="abs box t c reveal" style="--x:136;--y:347;--w:280;--fs:18;--lh:28;--ls:.05em;--d:1">
-      LỄ VU QUY<br>MỪNG TIỆC NHÀ GÁI
-    </p>
-    <p class="abs box t c" style="--x:186;--y:410;--w:180;--fs:25">11:30</p>
-    <div class="abs rule" style="--x:186;--y:453;--w:181"></div>
-    <p class="abs box t c" style="--x:186;--y:481;--w:180;--fs:40;--ls:.1em">JAN</p>
-    <p class="abs box t c big-number" style="--x:186;--y:526;--w:180;--fs:100">01</p>
-    <p class="abs box t" style="--x:439;--y:524;--w:120;--fs:40">2027</p>
-    <p class="abs box t c reveal" style="--x:106;--y:627;--w:340;--fs:19;--lh:28;--ls:.04em;--d:1">
-      THUNG LŨNG HOA HỒ TÂY<br>&amp; RESTAURANTS
-    </p>
-    <div class="abs box reveal" style="--x:206;--y:712;--w:143;--h:42;--d:2">
-      <a class="btn btn--cream" data-maps="vuQuy" href="#" target="_blank" rel="noopener">Chỉ đường</a>
-    </div>
-
-    <!-- Cột phải: Lễ Thành Hôn -->
-    <p class="abs box t c reveal" style="--x:546;--y:347;--w:280;--fs:18;--lh:28;--ls:.05em;--d:1">
-      LỄ THÀNH HÔN<br>MỪNG TIỆC NHÀ TRAI
-    </p>
-    <p class="abs box t c" style="--x:596;--y:410;--w:180;--fs:25">18:00</p>
-    <div class="abs rule" style="--x:596;--y:453;--w:181"></div>
-    <p class="abs box t c" style="--x:596;--y:481;--w:180;--fs:40;--ls:.1em">JAN</p>
-    <p class="abs box t c big-number" style="--x:596;--y:526;--w:180;--fs:100">05</p>
-    <p class="abs box t c reveal" style="--x:516;--y:627;--w:340;--fs:19;--lh:28;--ls:.04em;--d:1">
-      TRUNG TÂM TIỆC CƯỚI<br>&amp; HỘI NGHỊ MIPEC
-    </p>
-    <div class="abs box reveal" style="--x:615;--y:712;--w:143;--h:42;--d:2">
-      <a class="btn btn--cream" data-maps="thanhHon" href="#" target="_blank" rel="noopener">Chỉ đường</a>
-    </div>
-
-    <p class="abs box t c reveal" style="--x:236;--y:853;--w:500;--fs:19;--lh:28;--ls:.05em;--d:3">
-      HÃY ĐẾN SỚM VÀ CHỤP ẢNH<br>PHOTOBOOTH VỚI CHÚNG MÌNH NHÉ!
-    </p>
-  </section>
-
-  <!-- dải hoa văn -->
-
-  <!-- ================= 4. Is this love? ================= -->
-  <section class="page page--cream" id="is-this-love" data-tone="cream" data-focus="0.127" style="--pw:960" aria-label="Is this love">
-    <p class="abs box t c reveal" style="--x:286;--y:164;--w:400;--fs:17;--ls:.14em">IS THIS LOVE?</p>
-
-    <div class="abs box reveal" style="--x:122;--y:410;--w:329;--h:232">
-      <img class="photo" src="assets/img/w-love1.jpg" alt="Sỹ Đức và Ánh Dương ngồi bên nhau trên thềm gỗ"
-           width="658" height="464" loading="lazy" decoding="async">
-    </div>
-    <div class="abs box reveal" style="--x:475;--y:410;--w:232;--h:232">
-      <img class="photo" src="assets/img/w-love2.jpg" alt="Ánh Dương khoác vai Sỹ Đức"
-           width="464" height="464" loading="lazy" decoding="async">
-    </div>
-    <div class="abs box reveal" style="--x:730;--y:410;--w:232;--h:232">
-      <img class="photo" src="assets/img/w-love3.jpg" alt="Ánh Dương ôm bó hoa cạnh Sỹ Đức"
-           width="464" height="464" loading="lazy" decoding="async">
-    </div>
-
-    <p class="abs box t c reveal" style="--x:286;--y:880;--w:400;--fs:17;--ls:.14em;--d:2">YES, MY LOVE</p>
-  </section>
-
-  <!-- ================= 5. Ảnh đen trắng ================= -->
-  <section class="page" id="den-trang" data-tone="dark" style="--pw:960" aria-label="Ảnh đen trắng">
-    <img class="full-bg" src="assets/img/w-bwbg.jpg" alt="" width="1920" height="2160" loading="lazy" decoding="async">
-    <div class="abs box frame-white" style="--x:245;--y:287;--w:469;--h:469" aria-hidden="true"></div>
-    <div class="abs box reveal" style="--x:248;--y:289;--w:465;--h:465">
-      <img class="photo" src="assets/img/w-bwcolor.jpg" alt="Sỹ Đức và Ánh Dương bên nhau trong vườn"
-           width="930" height="930" loading="lazy" decoding="async">
-    </div>
-  </section>
-
-  <!-- ================= 7. Ảnh cô dâu và lời nhắn ================= -->
-  <section class="page page--red3" id="co-dau" data-tone="red" data-focus="0.13" style="--pw:1920" aria-label="Ảnh cô dâu và lời nhắn">
-    <div class="abs box frame-white" style="--x:249;--y:164;--w:494;--h:740" aria-hidden="true"></div>
-    <div class="abs box reveal" style="--x:250;--y:166;--w:491;--h:737">
-      <img class="photo" src="assets/img/w-bride.jpg" alt="Ánh Dương trong vườn với bó hoa cưới"
-           width="982" height="1474" loading="lazy" decoding="async">
-    </div>
-
-    <div class="abs box reveal" style="--x:1266;--y:430;--w:540">
-      <p class="t hand cream" style="--fs:31;--lh:37">
-        &ldquo;Lần đầu gặp anh, em đã<br>nghĩ mình sẽ chỉ làm bạn.<br>Hoá ra là bạn thật, bạn đời.&rdquo;
+      <p class="hint" id="swipeHint">
+        <span>Vuốt sang phải</span>
+        <svg class="hint__arrow" viewBox="0 0 46 16" fill="none" aria-hidden="true">
+          <path d="M1 8h42M35 2l7 6-7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </p>
-      <div class="abs box" style="--x:143;--y:156;--w:79;--h:88">
-        <img src="assets/img/heart7.png" alt="" width="158" height="176" loading="lazy" decoding="async" style="width:100%;height:100%">
+    </div>
+
+    <!-- 1b. Nửa phải: ảnh bìa -->
+    <div class="page page--red" id="anh-bia" data-tone="red" data-focus="0.338" style="--pw:960">
+      <span class="lace-band lace-band--s1" aria-hidden="true"></span>
+
+      <div class="page__stage">
+        <div class="abs box cover-photo reveal" style="--x:334;--y:375;--w:292;--h:292">
+          <img class="photo" src="assets/img/w-cover.jpg" alt="Sỹ Đức và Ánh Dương dưới khăn voan trắng"
+               width="590" height="590" fetchpriority="high" decoding="async">
+        </div>
+
+        <div class="abs names z2 reveal" style="--x:502;--y:636;--w:282;--fs:59.55" aria-label="Sỹ Đức và Ánh Dương">
+          <span class="names__line">Sỹ Đức <span class="names__amp">&amp;</span></span><br>
+          <span class="names__line">Ánh Dương</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 8. QR mừng cưới + RSVP =================
-       Màn này KHÔNG có trong file thiết kế ⇒ tách hẳn khỏi hệ toạ độ SVG:
-       nó chiếm trọn một khung hình và tự co giãn theo màn hình. -->
-  <section class="page page--end page--cream" id="mung-cuoi" data-tone="cream" aria-label="Xác nhận tham dự và mừng cưới">
-    <div class="end-stage">
-      <span class="end-lace" aria-hidden="true"></span>
+  <!-- ============================================================
+       S2 — Thông tin hôn lễ + Is this love? (2 nửa 960)
+       ============================================================ -->
+  <section class="frame frame--s2" data-frame="2" data-tone="red" aria-label="Thông tin hôn lễ và ảnh cưới">
 
-      <figure class="end-photo end-photo--groom reveal">
-        <img src="assets/img/w-yes2.jpg" alt="Chú rể Sỹ Đức trong áo dài đỏ" width="986" height="1468" loading="lazy" decoding="async">
-      </figure>
-      <figure class="end-photo end-photo--bride reveal" style="--d:1">
-        <img src="assets/img/w-yes1.jpg" alt="Cô dâu Ánh Dương trong áo dài đỏ" width="986" height="1468" loading="lazy" decoding="async">
-      </figure>
+    <!-- 2a. Nửa trái: thông tin -->
+    <div class="page page--red" id="thong-tin" data-tone="red" data-focus="0.131" style="--pw:960">
+      <span class="lace-band lace-band--s2a" aria-hidden="true"></span>
 
-      <form class="end-form reveal" id="rsvpForm" novalidate style="--d:1">
-        <h2 class="end-h1">Xác nhận tham dự</h2>
-        <p class="end-lead">Hãy cho chúng mình biết bạn sẽ tham dự ngày nào<br>để gia đình đón tiếp thật chu đáo nhé!</p>
+      <div class="page__stage">
+        <p class="abs box t c reveal" style="--x:341;--y:169;--w:273;--fs:20;--lh:28">
+          HÔN LỄ CỦA CHÚNG MÌNH<br>ĐƯỢC TỔ CHỨC TRONG 2 NGÀY
+        </p>
+        <div class="abs box doubles reveal" style="--x:452;--y:244;--w:51;--h:51;--d:1" aria-hidden="true"><img src="assets/img/doubles.png" alt="" width="285" height="291" loading="lazy" decoding="async"></div>
 
-        <label class="end-field" for="rsvpName">
-          <span class="end-label">Họ và tên</span>
-          <input class="end-input" type="text" name="name" id="rsvpName" autocomplete="name" maxlength="80" required>
-        </label>
-        <span class="end-error" data-error-for="name"></span>
-
-        <label class="end-field" for="rsvpGuests">
-          <span class="end-label">Số người đi cùng</span>
-          <input class="end-input" type="number" name="guests" id="rsvpGuests" min="0" max="99" step="1" inputmode="numeric">
-        </label>
-        <span class="end-error" data-error-for="guests"></span>
-
-        <div class="end-field end-field--date" role="group" aria-labelledby="rsvpDateLabel">
-          <span class="end-label" id="rsvpDateLabel">Ngày tham dự</span>
-          <!-- checkbox (không phải radio) để chọn được đồng thời cả hai ngày -->
-          <label class="end-radio" title="Có thể chọn cả hai ngày">
-            <input type="checkbox" name="ceremony" value="Lễ Vu Quy (01/01/2027)" data-day="1/1"><span class="end-radio__box"></span>1/1
-          </label>
-          <label class="end-radio" title="Có thể chọn cả hai ngày">
-            <input type="checkbox" name="ceremony" value="Lễ Thành Hôn (05/01/2027)" data-day="5/1"><span class="end-radio__box"></span>5/1
-          </label>
+        <!-- Cột trái: Lễ Vu Quy -->
+        <p class="abs box t c reveal" style="--x:178;--y:347;--w:181;--fs:20;--lh:28;--d:1">
+          LỄ VU QUY<br>MỪNG TIỆC NHÀ GÁI
+        </p>
+        <p class="abs box t c" style="--x:238;--y:410;--w:60;--fs:25">11:30</p>
+        <img class="abs box brush" src="assets/img/brush-rule.svg" alt="" aria-hidden="true" width="181" height="3" style="--x:178;--y:451.5;--w:181;--h:3">
+        <p class="abs box t c lh-auto" style="--x:234;--y:465;--w:72;--fs:40">JAN</p>
+        <p class="abs box t c big-number lh-auto" style="--x:215;--y:492;--w:106;--h:163;--fs:100">01</p>
+        <p class="abs box t c lh-auto" style="--x:417;--y:505;--w:114;--fs:40">2027</p>
+        <p class="abs box t c reveal" style="--x:150;--y:627;--w:236;--fs:20;--lh:28;--d:1">
+          THUNG LŨNG HOA HỒ TÂY<br>&amp; RESTAURANTS
+        </p>
+        <div class="abs box reveal" style="--x:198;--y:712;--w:143;--h:42;--d:2">
+          <a class="btn btn--cream" data-maps="vuQuy" href="#" target="_blank" rel="noopener">Chỉ đường</a>
         </div>
-        <span class="end-error" data-error-for="ceremony"></span>
 
-        <button class="btn btn--solid end-submit" type="submit" id="rsvpSubmit">Xác nhận</button>
-        <p class="end-status" id="rsvpStatus" role="status" aria-live="polite"></p>
-      </form>
-
-      <div class="end-gift reveal" style="--d:2">
-        <h2 class="end-h1">Mừng cưới</h2>
-        <div class="end-gift__row">
-          <button class="btn btn--solid" type="button" data-qr="groom" data-qr-role="Chú rể" aria-haspopup="dialog">Mừng nhà trai</button>
-          <span class="doubles end-doubles" aria-hidden="true"><img src="assets/img/doubles.png" alt="" width="285" height="291" loading="lazy" decoding="async"></span>
-          <button class="btn btn--solid" type="button" data-qr="bride" data-qr-role="Cô dâu" aria-haspopup="dialog">Mừng nhà gái</button>
+        <!-- Cột phải: Lễ Thành Hôn -->
+        <p class="abs box t c reveal" style="--x:582;--y:347;--w:192;--fs:20;--lh:28;--d:1">
+          LỄ THÀNH HÔN<br>MỪNG TIỆC NHÀ TRAI
+        </p>
+        <p class="abs box t c" style="--x:645;--y:410;--w:66;--fs:25">18:00</p>
+        <img class="abs box brush" src="assets/img/brush-rule.svg" alt="" aria-hidden="true" width="181" height="3" style="--x:588;--y:451.5;--w:181;--h:3">
+        <p class="abs box t c lh-auto" style="--x:642;--y:465;--w:72;--fs:40">JAN</p>
+        <p class="abs box t c big-number lh-auto" style="--x:619;--y:492;--w:119;--h:163;--fs:100">05</p>
+        <p class="abs box t c reveal" style="--x:578;--y:627;--w:200;--fs:20;--lh:28;--d:1">
+          TRUNG TÂM TIỆC CƯỚI<br>&amp; HỘI NGHỊ MIPEC
+        </p>
+        <div class="abs box reveal" style="--x:607;--y:712;--w:143;--h:42;--d:2">
+          <a class="btn btn--cream" data-maps="thanhHon" href="#" target="_blank" rel="noopener">Chỉ đường</a>
         </div>
-        <p class="end-thanks hand">Cảm ơn bạn đã đến chung vui cùng chúng mình!</p>
+
+        <p class="abs box t c reveal" style="--x:310;--y:853;--w:335;--fs:20;--lh:28;--d:3">
+          HÃY ĐẾN SỚM VÀ CHỤP ẢNH<br>PHOTOBOOTH VỚI CHÚNG MÌNH NHÉ!
+        </p>
+      </div>
+    </div>
+
+    <!-- 2b. Nửa phải: Is this love? -->
+    <div class="page page--cream" id="is-this-love" data-tone="cream" data-focus="0.127" style="--pw:960">
+      <span class="s2-red" aria-hidden="true"></span>
+      <span class="lace-band lace-band--s2b" aria-hidden="true"></span>
+
+      <div class="page__stage">
+        <p class="abs box t c reveal" style="--x:453;--y:166;--w:124;--fs:20">IS THIS LOVE?</p>
+
+        <div class="abs box love-photo love-photo--1 reveal" style="--x:123;--y:411;--w:327.6;--h:229.77">
+          <img class="photo" src="assets/img/w-love1.jpg" alt="Sỹ Đức và Ánh Dương ngồi bên nhau trên thềm gỗ"
+               width="658" height="464" loading="lazy" decoding="async">
+        </div>
+        <div class="abs box love-photo love-photo--2 reveal" style="--x:476;--y:411;--w:230.01;--h:230.01">
+          <img class="photo" src="assets/img/w-love2.jpg" alt="Ánh Dương khoác vai Sỹ Đức"
+               width="464" height="464" loading="lazy" decoding="async">
+        </div>
+        <div class="abs box love-photo love-photo--3 reveal" style="--x:731;--y:411;--w:229.77;--h:229.77">
+          <img class="photo" src="assets/img/w-love3.jpg" alt="Ánh Dương ôm bó hoa cạnh Sỹ Đức"
+               width="464" height="464" loading="lazy" decoding="async">
+        </div>
+
+        <p class="abs box t c reveal" style="--x:454;--y:881;--w:123;--fs:20;--d:2">YES, MY LOVE</p>
       </div>
     </div>
   </section>
 
+  <!-- ============================================================
+       S3 — Ảnh đen trắng + Ảnh cô dâu (2 nửa 960)
+       ============================================================ -->
+  <section class="frame frame--s3" data-frame="3" data-tone="dark" aria-label="Ảnh đen trắng và ảnh cô dâu">
+
+    <!-- 3a. Nửa trái: ảnh đen trắng + khung màu -->
+    <div class="page page--bw" id="den-trang" data-tone="dark" style="--pw:960">
+      <img class="full-bg" src="assets/img/w-bwbg.jpg" alt="" width="1920" height="2160" loading="lazy" decoding="async">
+      <div class="page__stage">
+        <div class="abs box color-frame reveal" style="--x:248;--y:289;--w:464.91;--h:464.91">
+          <img class="photo" src="assets/img/w-bwcolor.jpg" alt="Sỹ Đức và Ánh Dương bên nhau trong vườn"
+               width="930" height="930" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3b. Nửa phải: ảnh cô dâu + quote -->
+    <div class="page page--red" id="co-dau" data-tone="red" data-focus="0.24" style="--pw:960">
+      <div class="page__stage">
+        <div class="abs box bride-frame reveal" style="--x:325.33;--y:171;--w:314.67;--h:472">
+          <img class="photo" src="assets/img/w-bride.jpg" alt="Ánh Dương trong vườn với bó hoa cưới"
+               width="982" height="1474" loading="lazy" decoding="async">
+        </div>
+
+        <p class="abs box t hand c cream bride-quote reveal" style="--x:297;--y:707;--w:372.13;--fs:31.07;--lh:41.6;--fw:400;--d:1">
+          &ldquo;Lần đầu gặp anh, em đã<br>nghĩ mình sẽ chỉ làm bạn.<br>Hoá ra là bạn thật, bạn đời.&rdquo;
+        </p>
+        <div class="abs box reveal" style="--x:443.5;--y:839;--w:79;--h:88;--d:2">
+          <img src="assets/img/heart7.png" alt="" width="158" height="176" loading="lazy" decoding="async" style="width:100%;height:100%">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S4 — Xác nhận tham dự + Mừng cưới (frame 1920)
+       ============================================================ -->
+  <section class="frame frame--end" data-frame="4" data-tone="cream" aria-label="Xác nhận tham dự và mừng cưới">
+    <div class="page page--end page--cream" id="mung-cuoi" data-tone="cream">
+      <div class="end-stage">
+        <span class="end-lace" aria-hidden="true"></span>
+
+        <figure class="end-photo end-photo--groom reveal">
+          <img src="assets/img/w-yes2.jpg" alt="Chú rể Sỹ Đức trong áo dài đỏ" width="986" height="1468" loading="lazy" decoding="async">
+        </figure>
+        <figure class="end-photo end-photo--bride">
+          <img src="assets/img/w-yes1.jpg" alt="Cô dâu Ánh Dương trong áo dài đỏ" width="986" height="1468" loading="lazy" decoding="async">
+        </figure>
+
+        <form class="end-form reveal" id="rsvpForm" novalidate style="--d:1">
+          <h2 class="end-h1" style="--w:369;--ml:77">Xác nhận tham dự</h2>
+          <p class="end-lead">Hãy cho chúng mình biết bạn sẽ tham dự ngày nào <br>để gia đình đón tiếp thật chu đáo nhé!</p>
+
+          <label class="end-field" for="rsvpName">
+            <span class="end-label">Họ và tên</span>
+            <input class="end-input" type="text" name="name" id="rsvpName" autocomplete="name" maxlength="80" required>
+          </label>
+          <span class="end-error" data-error-for="name"></span>
+
+          <label class="end-field" for="rsvpGuests">
+            <span class="end-label">Số người đi cùng</span>
+            <input class="end-input" type="number" name="guests" id="rsvpGuests" min="0" max="5" step="1" inputmode="numeric">
+          </label>
+          <span class="end-error" data-error-for="guests"></span>
+
+          <div class="end-field end-field--date" role="group" aria-labelledby="rsvpDateLabel">
+            <span class="end-label" id="rsvpDateLabel">Ngày tham dự</span>
+            <!-- checkbox (không phải radio) để chọn được đồng thời cả hai ngày -->
+            <label class="end-radio" title="Có thể chọn cả hai ngày">
+              <input type="checkbox" name="ceremony" value="Lễ Vu Quy (01/01/2027)" data-day="1/1"><span class="end-radio__box"></span>1/1
+            </label>
+            <label class="end-radio" title="Có thể chọn cả hai ngày">
+              <input type="checkbox" name="ceremony" value="Lễ Thành Hôn (05/01/2027)" data-day="5/1"><span class="end-radio__box"></span>5/1
+            </label>
+          </div>
+          <span class="end-error" data-error-for="ceremony"></span>
+
+          <button class="btn btn--solid end-submit" type="submit" id="rsvpSubmit">Xác nhận</button>
+          <p class="end-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="end-gift reveal" style="--d:2">
+          <h2 class="end-h1" style="--w:213;--ml:155">Mừng cưới</h2>
+          <div class="end-gift__row">
+            <button class="btn btn--solid" type="button" data-qr="groom" data-qr-role="Chú rể" aria-haspopup="dialog">Mừng nhà trai</button>
+            <span class="doubles end-doubles" aria-hidden="true"><img src="assets/img/doubles.png" alt="" width="285" height="291" loading="lazy" decoding="async"></span>
+            <button class="btn btn--solid" type="button" data-qr="bride" data-qr-role="Cô dâu" aria-haspopup="dialog">Mừng nhà gái</button>
+          </div>
+          <p class="end-thanks">Cảm ơn bạn đã đến<br>chung vui cùng chúng mình!</p>
+
+          <div class="end-hearts" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
 

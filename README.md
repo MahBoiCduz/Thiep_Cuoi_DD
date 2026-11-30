@@ -34,7 +34,7 @@ Terminal sẽ in ra địa chỉ dạng `http://192.168.x.x:4173/` — mở đ�
 ## 2. Cấu trúc
 
 ```
-index.html                      ← toàn bộ 7 màn (mỗi màn là <section class="page">)
+index.html                      ← 4 frame (S1–S4); mỗi frame chứa 2 nửa .page (S1–S3)
 assets/css/style.css            ← CSS, toàn bộ kích thước tính theo biến --k
 assets/js/config.js             ← NƠI DUY NHẤT cần sửa: link bản đồ, endpoint RSVP, ảnh QR
 assets/js/main.js               ← vuốt / lăn chuột / kéo / bàn phím / form RSVP
@@ -60,21 +60,18 @@ Mọi thứ viết theo toạ độ thiết kế:
 <!--        left = k*176   top = k*164   width = k*600   font-size = k*21px  -->
 ```
 
-Bề rộng mỗi màn cũng theo tỉ lệ thiết kế, khai báo bằng `--pw` trên thẻ `section`:
+Bản 2.1 (theo `docs/specs/2026-11-30-thiep-cuoi-handover-v2.1.md`) gom **4 frame 1920×1080**, mỗi frame là một điểm dừng desktop:
 
-| Màn | id | `--pw` | Nền |
-| --- | --- | --- | --- |
-| 1 Lời mời | `loi-moi` | 905 | kem `#FFF9E8` |
-| 2 Ảnh bìa | `anh-bia` | 1036 | đỏ `#D52B1C` |
-| 3 Thông tin hôn lễ | `thong-tin` | 1036 | đỏ `#D52B1C` |
-| 4 Is this love? | `is-this-love` | 960 | kem |
-| 5 Ảnh đen trắng | `den-trang` | 960 | ảnh đen trắng |
-| 6 Cô dâu & lời nhắn | `co-dau` | 1920 | đỏ `#D52B1C` |
-| 7 Khung 1.4 — xác nhận tham dự + mừng cưới | `mung-cuoi` | 1920, co vừa màn hình (`--ke`) | kem |
+| Frame | Nửa trái (0–960) | Nửa phải (960–1920) |
+| --- | --- | --- |
+| S1 | Lời mời + tim | Ảnh bìa + tên |
+| S2 | Thông tin 2 lễ | Is this love? + 3 ảnh |
+| S3 | Ảnh đen trắng + khung màu | Cô dâu + quote |
+| S4 | Form xác nhận + mừng cưới (một màn) | |
 
-Hai dải hoa văn nằm ở mép màn 2 (trái) và mép màn 3 (phải), dùng lại chính ảnh cắt từ thiết kế (`assets/img/lace-band.png`). Màn 8 **không có trong file thiết kế** nên được tách hẳn ra: nó chiếm trọn một khung hình (100% bề ngang) và tự co giãn — nhờ vậy 7 màn theo SVG giữ nguyên khung, và màn cuối luôn khớp mép phải của dải.
+Desktop: `--k = min(100vw/1920, 100vh/1080)`; `.frame` rộng `1920k`, mỗi frame dừng đúng một khung (**4 stops**). Mobile (≤559px hoặc 560–1023px portrait): `--k = 100vh/1080`, mỗi nửa `.page` rộng `960k` là một điểm dừng (**7 stops**), chữ thân sàn 14px; S4 là một màn dọc (2 ảnh trên, form dưới). Nội dung trong mỗi nửa nằm trong `.page__stage` 960×1080 để toạ độ C4–C7 giữ nguyên.
 
-**Hệ quả trên điện thoại:** mỗi màn rộng khoảng 700–1500 px trong khi màn hình chỉ 390 px, nên khách **vuốt trong từng màn** để xem hết. Khi mở một màn, JS canh **giữa** màn cho cân đối; trên điện thoại chế độ này tự tắt snap (`html.is-pan`) để vuốt tự do, trên máy tính (màn rộng hơn khung) thì mỗi màn dừng đúng một khung.
+Hai dải hoa văn dùng `assets/img/lace-band.png`; dải S4 rộng 120 design, sát mép trái theo C7. Khung 1.4 tự co vừa màn hình bằng `--ke` (giữ tỉ lệ 16:9, căn giữa).
 
 ---
 
@@ -128,16 +125,17 @@ curl.exe -sI https://thiep-cuoi-duc-duong.vercel.app/
 
 ---
 
-## 7. Đã kiểm tra
+## 7. Đã kiểm tra (v2.1)
 
-- 7 màn chụp ở đúng kích thước thiết kế (`design/shots/p-1.png` … `p-7.png`) — so khớp bố cục với bản dựng lại của SVG (`design/shots/clean-0…3.png`).
-- Ảnh chụp điện thoại 390×844 (`design/shots/phone-1…8.png`) và desktop 1440×900 (`design/shots/desktop-1…8.png`).
-- Chữ nhỏ nhất trên điện thoại ≥ 12 px (đo thực tế).
-- Form: bắt buộc Họ tên + chọn lễ, chặn gửi trùng, mất mạng hiện "Chưa gửi được…" và giữ nguyên dữ liệu, nút chuyển "Gửi lại".
-- Bàn phím ←/→/PageUp/PageDown/Home/End, Escape đóng form, lăn chuột dọc và kéo chuột trên máy tính; đi đúng cả hai chiều (đã test 1920×1080 và 1440×900: mỗi lần bấm tiến/lùi đúng một màn, về được tới màn 1).
+- Desktop: 1920×1080, 1440×900, 1024×768 — đủ 4 frame, đúng C4–C7, snap 4 stops.
+- Mobile: 768×1024, 700×900, 390×844, 320×568 — 7 stops, S4 một màn, chữ thân sàn 14px.
+- 1440/320: đã sửa wrap S1 (2+3 dòng), ẩn hint 320, tên S1 1024 trong frame, JAN/01 S2a tách.
+- Form: bắt buộc Họ tên + chọn lễ, chặn quá 5 khách, chọn được cả 2 ngày, giữ dữ liệu khi lỗi mạng.
+- `noindex,nofollow`; OG/canonical giữ; QR 2 file; Maps link chia sẻ; `node --check` pass.
+- CDP (Chromium headless, 1440 + 390): 4 frame/7 page; phím →/← đúng 1 stop; `?man=4` mobile scroll 2346 (page 750.22); QR mở/đóng; chặn 6 khách; tim chạy; thanks 600 Arima in hoa.
 - `prefers-reduced-motion` tắt toàn bộ hiệu ứng.
 
-**Chưa kiểm tra được:** máy thật iPhone/Android trong Zalo & Messenger (môi trường này không có thiết bị thật) — nên nhờ 2–3 người mở thử link sau khi deploy, đặc biệt kiểm tra thao tác vuốt và nút "Lưu ảnh QR".
+**Chưa kiểm tra được:** Zalo/Messenger/Safari/Chrome trên máy thật (môi trường này chỉ có Edge headless) — mở `http://192.168.1.63:4173/` trên điện thoại cùng Wi-Fi, hoặc deploy Vercel rồi mở bằng link thật.
 
 ---
 

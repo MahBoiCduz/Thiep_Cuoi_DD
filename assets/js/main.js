@@ -14,7 +14,27 @@
   var ribbon = doc.getElementById('ribbon');
   if (!ribbon) return;
 
-  var screens = Array.prototype.slice.call(doc.querySelectorAll('.page'));
+  var pages = Array.prototype.slice.call(doc.querySelectorAll('.page'));
+  var frames = Array.prototype.slice.call(doc.querySelectorAll('.frame'));
+  /* Desktop: 4 frame là 4 điểm dừng. Mobile / màn hình dọc: 7 nửa (6 page + S4). */
+  var MOBILE = window.matchMedia('(max-width: 559px), (max-width: 1023px) and (orientation: portrait)');
+  var screens = MOBILE.matches ? pages : frames;
+
+  function syncScreens() {
+    var next = MOBILE.matches ? pages : frames;
+    var changed = next !== screens;
+    screens = next;
+    return changed;
+  }
+
+  function onModeChange() {
+    syncScreens();
+    syncMode();
+    go(index(), true);
+  }
+  if (MOBILE.addEventListener) MOBILE.addEventListener('change', onModeChange);
+  else if (MOBILE.addListener) MOBILE.addListener(onModeChange);
+
   var bar = doc.getElementById('progressBar');
   var hint = doc.getElementById('swipeHint');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -153,10 +173,10 @@
         if (en.isIntersecting && en.intersectionRatio >= 0.35) en.target.classList.add('in-view');
       });
     }, { root: ribbon, threshold: [0.35] });
-    screens.forEach(function (s) { io.observe(s); });
+    pages.forEach(function (s) { io.observe(s); });
     /* Trình duyệt không có IO: hiện hết ngay, không animation */
   } else {
-    screens.forEach(function (s) { s.classList.add('in-view'); });
+    pages.forEach(function (s) { s.classList.add('in-view'); });
   }
 
   /* ----------------------------------------------------------------------
@@ -239,12 +259,13 @@
     if (ribbon.clientWidth === lastW) return;
     lastW = ribbon.clientWidth;
     clearTimeout(resizeTimer);
+    syncScreens();
     syncMode();
     var i = index();
     resizeTimer = setTimeout(function () { go(i, true); }, 160);
   });
   window.addEventListener('orientationchange', function () {
-    setTimeout(function () { syncMode(); go(index(), true); }, 250);
+    setTimeout(function () { syncScreens(); syncMode(); go(index(), true); }, 250);
   });
 
   /* ----------------------------------------------------------------------
@@ -264,6 +285,9 @@
   if (restart) restart.addEventListener('click', function () {
     go(0);
     if (hint) hint.classList.remove('is-hidden');
+    /* Lần tới S4 sau khi Xem lại: chạy lại chuỗi hiệu ứng ảnh → chữ → trái tim */
+    var s4 = doc.getElementById('mung-cuoi');
+    if (s4) setTimeout(function () { s4.classList.remove('in-view'); }, 700);
   });
 
   /* ----------------------------------------------------------------------
@@ -491,8 +515,8 @@
       ok = false;
     }
     var g = guestsInput.value;
-    if (g !== '' && (isNaN(Number(g)) || Number(g) < 0 || Number(g) > 99)) {
-      fieldError('guests', 'Số người đi cùng trong khoảng 0–99.');
+    if (g !== '' && (isNaN(Number(g)) || Number(g) < 0 || Number(g) > 5)) {
+      fieldError('guests', 'Số người đi cùng trong khoảng 0–5.');
       ok = false;
     }
     if (!ok) {
@@ -630,7 +654,7 @@
   function startPreload() {
     var srcs = [];
     var seen = {};
-    screens.forEach(function (page) {
+    frames.forEach(function (page) {
       var imgs = page.querySelectorAll('img');
       for (var k = 0; k < imgs.length; k++) {
         var s = imgs[k].getAttribute('src');
