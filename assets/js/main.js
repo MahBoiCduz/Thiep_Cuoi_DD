@@ -719,3 +719,92 @@
 
   startPreload();
 })();
+
+/* ==========================================================================
+   S4 — trái tim bay lên rải khắp màn hình, mỗi ~2s một đợt
+   - Bắt đầu sau chuỗi ảnh (máy tính ~2.1s, điện thoại ~2.4s kể từ lúc S4 hiện ra).
+   - Mỗi đợt 8 tim ở vị trí ngẫu nhiên, chia lưới để không dồn cục và không lặp
+     lại đúng ô của đợt trước. Mỗi tim sống ~4.6s nên luôn có khoảng 18 tim trên màn.
+   - Dừng và xoá hết khi rời S4 hoặc tab bị ẩn; tắt hẳn khi bật "giảm chuyển động".
+   ========================================================================== */
+(function () {
+  var page = document.getElementById('mung-cuoi');
+  var layer = page && page.querySelector('.end-scatter');
+  if (!page || !layer || !('IntersectionObserver' in window)) return;
+
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var phone = window.matchMedia
+    ? window.matchMedia('(max-width: 559px), (max-width: 1023px) and (orientation: portrait)') : null;
+  var WAVE_MS = 2000, PER_WAVE = 8, on = false, startTimer = 0, loopTimer = 0, prev = {};
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function pickCells(cols, rows) {
+    var all = [], i, j;
+    for (i = 0; i < cols; i++) for (j = 0; j < rows; j++) all.push([i, j]);
+    for (i = all.length - 1; i > 0; i--) {            // xáo trộn
+      j = Math.floor(Math.random() * (i + 1));
+      var t = all[i]; all[i] = all[j]; all[j] = t;
+    }
+    var chosen = [], k, ok;
+    function far(c, minD) {
+      for (var n = 0; n < chosen.length; n++) {
+        if (Math.max(Math.abs(c[0] - chosen[n][0]), Math.abs(c[1] - chosen[n][1])) < minD) return false;
+      }
+      return true;
+    }
+    [2, 1, 0].forEach(function (minD) {                 // nới dần khoảng cách tối thiểu
+      for (k = 0; k < all.length && chosen.length < PER_WAVE; k++) {
+        var c = all[k];
+        if (chosen.indexOf(c) < 0 && !prev[c[0] + ',' + c[1]] && far(c, minD)) chosen.push(c);
+      }
+    });
+    return chosen;
+  }
+
+  function wave() {
+    if (document.hidden) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    var cols = Math.max(3, Math.round(Math.sqrt(40 * w / h)));
+    var rows = Math.max(3, Math.round(40 / cols));
+    var cells = pickCells(cols, rows);
+    prev = {};
+    cells.forEach(function (c) {
+      prev[c[0] + ',' + c[1]] = 1;
+      var el = document.createElement('span');
+      el.className = 's4-heart';
+      el.style.left = ((c[0] + rnd(.18, .82)) / cols * 100) + '%';
+      el.style.top = ((c[1] + rnd(.18, .82)) / rows * 100) + '%';
+      el.style.setProperty('--s', rnd(.72, 1.35).toFixed(2));
+      el.style.setProperty('--r', rnd(-26, 26).toFixed(1) + 'deg');
+      el.style.setProperty('--dxu', rnd(-22, 22).toFixed(1));
+      el.style.setProperty('--rise', rnd(80, 190).toFixed(0));
+      el.style.setProperty('--dur', rnd(4.1, 5.2).toFixed(2) + 's');
+      el.style.setProperty('--delay', rnd(0, 1.4).toFixed(2) + 's');
+      el.addEventListener('animationend', function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
+      layer.appendChild(el);
+    });
+  }
+
+  function begin() {
+    if (on || (reduce && reduce.matches)) return;
+    on = true;
+    startTimer = setTimeout(function () {
+      wave();
+      loopTimer = setInterval(wave, WAVE_MS);
+    }, phone && phone.matches ? 2400 : 2100);
+  }
+  function end() {
+    on = false; prev = {};
+    clearTimeout(startTimer); clearInterval(loopTimer);
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+  }
+
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRatio >= 0.35) begin(); else end();
+    });
+  }, { threshold: [0, 0.35] }).observe(page);
+})();

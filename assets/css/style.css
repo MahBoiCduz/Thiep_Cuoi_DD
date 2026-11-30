@@ -1072,47 +1072,6 @@ html.booting body { overflow: hidden; }
   #mung-cuoi.in-view .end-thanks { animation: none; }
 }
 
-/* A3 - S4: 6 hearts rise once after the thanks, non-blocking, replay on re-entry. */
-.end-hearts {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--ke) * 212);
-  width: 1px;
-  height: 1px;
-  z-index: 4;
-  pointer-events: none;
-}
-.end-hearts span {
-  position: absolute;
-  bottom: 0;
-  width: calc(var(--ke) * 26);
-  height: calc(var(--ke) * 29);
-  margin-left: calc(var(--ke) * -13);
-  background: url("../img/heart7.png") center / contain no-repeat;
-  opacity: 0;
-  --heart-delay: 0s;
-}
-.end-hearts span:nth-child(1) { left: calc(var(--ke) * -92); --heart-delay: .05s; }
-.end-hearts span:nth-child(2) { left: calc(var(--ke) * -58); --heart-delay: .22s; }
-.end-hearts span:nth-child(3) { left: calc(var(--ke) * -21); --heart-delay: .12s; }
-.end-hearts span:nth-child(4) { left: calc(var(--ke) * 19); --heart-delay: .3s; }
-.end-hearts span:nth-child(5) { left: calc(var(--ke) * 56); --heart-delay: .18s; }
-.end-hearts span:nth-child(6) { left: calc(var(--ke) * 90); --heart-delay: .36s; }
-#mung-cuoi.in-view .end-hearts span {
-  animation: heart-rise 2.6s cubic-bezier(.22, 1, .36, 1) var(--heart-delay) forwards;
-}
-@keyframes heart-rise {
-  0% { opacity: 0; transform: translateY(0) scale(.6) rotate(-8deg); }
-  12% { opacity: .95; }
-  72% { opacity: .95; }
-  100% { opacity: 0; transform: translateY(calc(var(--ke) * -230)) scale(1.12) rotate(7deg); }
-}
-@media (max-width: 559px) {
-  .end-hearts { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .end-hearts { display: none; }
-}
 
 
 /* Round 7: small desktop + narrow mobile fixes */
@@ -1288,17 +1247,6 @@ html.booting body { overflow: hidden; }
    Thứ tự: cô dâu hiện giữa → thu về phải; chú rể hiện giữa → thu về trái;
    chữ hiện dần từ trên xuống; ~0,5s sau khi ảnh chú rể yên vị, trái tim bay lên.
    ========================================================================= */
-/* Tim đỏ trên nền kem (heart7.png là tim kem, dùng cho nền đỏ S3). */
-.end-hearts span { background-image: url("../img/heart-red.png"); }
-
-/* Máy tính: ảnh chú rể yên vị lúc 1.6s → tim bắt đầu ~2.1s. */
-@media (min-width: 1024px), (min-width: 560px) and (orientation: landscape) {
-  #mung-cuoi.in-view .end-hearts span {
-    animation-delay: calc(2.1s + var(--heart-delay));
-  }
-  .end-hearts span { width: calc(var(--ke) * 40); height: calc(var(--ke) * 45); margin-left: calc(var(--ke) * -20); }
-}
-
 /* Điện thoại / màn dọc */
 @media (max-width: 559px), (max-width: 1023px) and (orientation: portrait) {
   #mung-cuoi.in-view .end-photo--bride {
@@ -1313,23 +1261,6 @@ html.booting body { overflow: hidden; }
   #mung-cuoi.in-view .end-gift { animation: s4-fade .45s ease 2.15s backwards; }
 
   .end-gift { position: relative; left: 0; top: 0; }
-  .end-hearts {
-    display: block;
-    top: auto; bottom: 0;
-  }
-  .end-hearts span {
-    width: 34px; height: 38px; margin-left: -17px;
-  }
-  .end-hearts span:nth-child(1) { left: -110px; }
-  .end-hearts span:nth-child(2) { left: -70px; }
-  .end-hearts span:nth-child(3) { left: -26px; }
-  .end-hearts span:nth-child(4) { left: 22px; }
-  .end-hearts span:nth-child(5) { left: 66px; }
-  .end-hearts span:nth-child(6) { left: 108px; }
-  /* Chú rể yên vị lúc 1.9s → tim bay lên ~2.4s */
-  #mung-cuoi.in-view .end-hearts span {
-    animation: heart-rise-m 2.6s cubic-bezier(.22, 1, .36, 1) calc(2.4s + var(--heart-delay)) forwards;
-  }
 }
 /* Ảnh hiện lớn ở giữa màn (giữ ~0.35s) rồi thu về ô của mình ở hàng trên. */
 @keyframes s4m-bride {
@@ -1342,60 +1273,62 @@ html.booting body { overflow: hidden; }
   30%  { opacity: 1; transform: translate(25vw, 34vh) scale(1.7); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes heart-rise-m {
-  0%   { opacity: 0; transform: translateY(0) scale(.6) rotate(-8deg); }
-  12%  { opacity: .95; }
-  72%  { opacity: .95; }
-  100% { opacity: 0; transform: translateY(-38vh) scale(1.12) rotate(7deg); }
-}
 @media (prefers-reduced-motion: reduce) {
   #mung-cuoi.in-view .end-photo--bride,
   #mung-cuoi.in-view .end-photo--groom,
   #mung-cuoi.in-view .end-form,
   #mung-cuoi.in-view .end-gift { animation: none; }
-  .end-hearts { display: none; }
 }
 
+
+
+/* S3 trái: w-bwbg.jpg đã được làm lại — KHÔNG còn ảnh màu "đóng sẵn" trong nền
+   (trước đây nền chứa sẵn 1 bản ảnh màu + khung trắng, đè lên ảnh thật gây viền đôi khi tỉ lệ màn hình khác 16:9).
+   Điện thoại: viền trắng mép panel của Figma nằm ngoài vùng đang xem, nên không vẽ ở mép màn hình. */
+@media (max-width: 559px), (max-width: 1023px) and (orientation: portrait) {
+  .page--bw::after { display: none; }
+}
 
 /* =========================================================================
-   23. Trái tim bay lên liên tục, rải rác ~2s một đợt (sau chuỗi hiệu ứng S4).
-   6 tim chia 3 đợt × 2 tim; mỗi đợt cách nhau 2s, vòng lặp 6s, chạy mãi khi đang ở S4.
+   23. S4 — trái tim bay lên RẢI KHẮP MÀN HÌNH, mỗi ~2s một đợt 8 tim
+   JS (main.js, cuối file) tạo các .s4-heart trong .end-scatter ở vị trí ngẫu nhiên
+   (chia lưới để không dồn cục), tim bay lên + mờ dần rồi tự xoá.
+   Cỡ tim theo --hs (đơn vị Figma 1920): tim cỡ ~46 như ảnh tham chiếu.
    ========================================================================= */
-.end-hearts span:nth-child(1) { --wave: 0s; }
-.end-hearts span:nth-child(2) { --wave: .4s; }
-.end-hearts span:nth-child(3) { --wave: 2s; }
-.end-hearts span:nth-child(4) { --wave: 2.45s; }
-.end-hearts span:nth-child(5) { --wave: 4s; }
-.end-hearts span:nth-child(6) { --wave: 4.35s; }
-/* Xếp lại vị trí để 2 tim trong cùng một đợt nằm xa nhau */
-@media (min-width: 1024px), (min-width: 560px) and (orientation: landscape) {
-  .end-hearts span:nth-child(1) { left: calc(var(--ke) * -120); }
-  .end-hearts span:nth-child(2) { left: calc(var(--ke) * 70); }
-  .end-hearts span:nth-child(3) { left: calc(var(--ke) * 115); }
-  .end-hearts span:nth-child(4) { left: calc(var(--ke) * -40); }
-  .end-hearts span:nth-child(5) { left: calc(var(--ke) * -95); }
-  .end-hearts span:nth-child(6) { left: calc(var(--ke) * 35); }
-  #mung-cuoi.in-view .end-hearts span {
-    animation: heart-loop 6s cubic-bezier(.22, 1, .36, 1) calc(2.1s + var(--wave)) infinite;
-  }
+.end-scatter {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  --hs: min(calc(100vw / 1920), calc(100vh / 1080));
+}
+@supports (height: 100dvh) {
+  .end-scatter { --hs: min(calc(100vw / 1920), calc(100dvh / 1080)); }
 }
 @media (max-width: 559px), (max-width: 1023px) and (orientation: portrait) {
-  .end-hearts span:nth-child(1) { left: -115px; }
-  .end-hearts span:nth-child(2) { left: 60px; }
-  .end-hearts span:nth-child(3) { left: 105px; }
-  .end-hearts span:nth-child(4) { left: -35px; }
-  .end-hearts span:nth-child(5) { left: -80px; }
-  .end-hearts span:nth-child(6) { left: 25px; }
-  #mung-cuoi.in-view .end-hearts span {
-    --rise: -38vh;
-    animation: heart-loop 6s cubic-bezier(.22, 1, .36, 1) calc(2.4s + var(--wave)) infinite;
+  .end-scatter { --hs: calc(100vw / 390 * .8); }
+}
+.s4-heart {
+  position: absolute;
+  width: calc(var(--hs) * 46 * var(--s, 1));
+  aspect-ratio: 158 / 176;
+  translate: -50% -50%;
+  background: url("../img/heart-red.png") center / contain no-repeat;
+  opacity: 0;
+  animation: s4-heart var(--dur, 4.6s) cubic-bezier(.22, .8, .3, 1) var(--delay, 0s) both;
+  will-change: transform, opacity;
+}
+@keyframes s4-heart {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.55) rotate(var(--r, 0deg)); }
+  16%  { opacity: .92; }
+  68%  { opacity: .92; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--hs) * var(--dxu, 0)), calc(var(--hs) * var(--rise, 120) * -1))
+               scale(1.05) rotate(calc(var(--r, 0deg) * -.5));
   }
 }
-/* Mỗi tim: bay ~2.7s (45% của 6s) rồi ẩn tới lượt sau */
-@keyframes heart-loop {
-  0%   { opacity: 0; transform: translateY(0) scale(.6) rotate(-8deg); }
-  6%   { opacity: .95; }
-  32%  { opacity: .95; }
-  45%  { opacity: 0; transform: translateY(var(--rise, calc(var(--ke) * -230))) scale(1.12) rotate(7deg); }
-  100% { opacity: 0; transform: translateY(var(--rise, calc(var(--ke) * -230))) scale(1.12) rotate(7deg); }
+@media (prefers-reduced-motion: reduce) {
+  .end-scatter { display: none; }
 }
